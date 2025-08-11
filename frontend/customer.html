@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customer Dashboard</title>
+  <link href="output.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-white shadow">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div id="customerName" class="font-bold">Customer</div>
+      <div>
+        <button id="logoutBtn" class="text-sm text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto p-6 space-y-6">
+    <div class="bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Account Overview</h2>
+      <p><strong>Account ID:</strong> <span id="accId">-</span></p>
+      <p><strong>Email:</strong> <span id="accEmail">-</span></p>
+      <p class="mt-4 text-2xl"><strong>Balance:</strong> $<span id="accBalance">0.00</span></p>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow">
+      <h3 class="text-lg font-semibold mb-4">Actions</h3>
+      <div class="space-x-4 mb-4">
+        <button id="depositBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Deposit</button>
+        <button id="withdrawBtn" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Withdraw</button>
+        <button id="transferBtn" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Transfer</button>
+        <button id="historyBtn" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">Transfer History</button>
+      </div>
+      <div id="message" class="mb-4 text-red-600 font-semibold"></div>
+      <div id="formContainer"></div>
+    </div>
+  </div>
+
+  <script src="customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Banking — Login</title>
+
+  <!-- We will use generated output.css (Tailwind) -->
+  <link href="output.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md bg-white p-8 rounded shadow">
+    <h1 class="text-2xl font-bold mb-6 text-center">Online Banking — Login</h1>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Login as</label>
+        <select id="role" class="w-full p-2 border rounded">
+          <option value="customer">Customer</option>
+          <option value="employee">Employee</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input id="email" type="email" required class="w-full p-2 border rounded" placeholder="you@example.com" />
+      </div>
+
+      <div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Login</button>
+      </div>
+
+      <p id="msg" class="text-sm text-red-600 text-center"></p>
+    </form>
+
+    <p class="text-xs text-gray-500 mt-4"></p>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
