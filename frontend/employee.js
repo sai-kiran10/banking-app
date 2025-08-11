@@ -1,4 +1,3 @@
-// employee.js (updated with Close Account)
 const API_BASE = "http://127.0.0.1:8000";
 
 (function init() {
@@ -160,7 +159,7 @@ function renderSelected() {
   actionForm.innerHTML = "";
   actionMsg.textContent = "";
 
-  // Append or show Close Account button inside actionArea (or create it if not present)
+  // Append or show Close Account button inside actionArea
   let closeBtn = document.getElementById("empCloseBtnVisible");
   if (!closeBtn) {
     closeBtn = document.createElement("button");
@@ -407,10 +406,6 @@ function renderSelected() {
   document.getElementById("empTransferBtn").addEventListener("click", showTransferUI);
   document.getElementById("empMergeBtn").addEventListener("click", showMergeUI);
   document.getElementById("empHistoryBtn").addEventListener("click", showHistoryUI);
-
-  // add Close Account control: you can wire to an existing UI area or reuse a button.
-  // We'll add a small Close button to the action area by inserting it on renderSelected
-  // But for simplicity, let's create a keyboard shortcut: when account selected, SHIFT+C opens close UI
   document.addEventListener("keydown", (e) => {
     if (e.shiftKey && e.key.toLowerCase() === "c" && selectedAccount) {
       showCloseUI();
@@ -448,7 +443,7 @@ function renderSelected() {
     await loadAccounts();
     const prev = sessionStorage.getItem("selectedAccountId");
     if (prev) {
-      try { await selectAccount(parseInt(prev)); } catch (e) { /* ignore */ }
+      try { await selectAccount(parseInt(prev)); } catch (e) { }
     }
   })();
 
